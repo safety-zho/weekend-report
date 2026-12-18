@@ -262,6 +262,10 @@ input::placeholder, textarea::placeholder{color:var(--muted); opacity:.75}
 
 /* 작업 카드: 확인 목록 · 특이사항 */
 .who-hint{margin:-4px 2px 0; font-size:13px; color:var(--muted)}
+.duty-hint{color:var(--info-ink); font-weight:600}
+.who .lbl b{font-size:12px; padding:0 5px; border-radius:5px; margin-left:2px}
+.who .lbl b.sat{color:#1D4ED8; background:#E0EAFF}
+.who .lbl b.sun{color:#C2410C; background:#FFE9DD}
 .sub{background:var(--sunk); border:1px solid var(--line); border-radius:10px; padding:12px; display:grid; gap:10px}
 .sub .sub-t{margin:0; color:var(--ink); font-weight:600}
 .sub-help{margin:0; font-size:13px; color:var(--muted); line-height:1.5}
@@ -397,12 +401,20 @@ input::placeholder, textarea::placeholder{color:var(--muted); opacity:.75}
         </div>
       </div>
       <div class="who">
-        <div class="lbl-row"><span class="lbl">당직자</span><button type="button" class="pick-link" data-pick="people" data-target="duty"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h8M5 8h8M5 12h8"/><circle cx="2.3" cy="4" r=".8" fill="currentColor"/><circle cx="2.3" cy="8" r=".8" fill="currentColor"/><circle cx="2.3" cy="12" r=".8" fill="currentColor"/></svg>목록에서 선택</button></div>
+        <div class="lbl-row"><span class="lbl">당직자 <b class="sat">토</b></span><button type="button" class="pick-link" data-pick="people" data-target="duty"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h8M5 8h8M5 12h8"/><circle cx="2.3" cy="4" r=".8" fill="currentColor"/><circle cx="2.3" cy="8" r=".8" fill="currentColor"/><circle cx="2.3" cy="12" r=".8" fill="currentColor"/></svg>목록에서 선택</button></div>
         <div class="grid2">
-          <input type="text" id="dutyName" placeholder="이름 직함" aria-label="당직자 이름과 직함" autocomplete="off" list="peopleList">
-          <input type="tel" id="dutyPhone" placeholder="010-0000-0000" inputmode="tel" aria-label="당직자 연락처" autocomplete="off">
+          <input type="text" id="dutyName" placeholder="이름 직함" aria-label="토요일 당직자 이름과 직함" autocomplete="off" list="peopleList">
+          <input type="tel" id="dutyPhone" placeholder="010-0000-0000" inputmode="tel" aria-label="토요일 당직자 연락처" autocomplete="off">
         </div>
       </div>
+      <div class="who">
+        <div class="lbl-row"><span class="lbl">당직자 <b class="sun">일</b></span><button type="button" class="pick-link" data-pick="people" data-target="duty2"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h8M5 8h8M5 12h8"/><circle cx="2.3" cy="4" r=".8" fill="currentColor"/><circle cx="2.3" cy="8" r=".8" fill="currentColor"/><circle cx="2.3" cy="12" r=".8" fill="currentColor"/></svg>목록에서 선택</button></div>
+        <div class="grid2">
+          <input type="text" id="duty2Name" placeholder="토요일과 같으면 비워 두세요" aria-label="일요일 당직자 이름과 직함" autocomplete="off" list="peopleList">
+          <input type="tel" id="duty2Phone" placeholder="010-0000-0000" inputmode="tel" aria-label="일요일 당직자 연락처" autocomplete="off">
+        </div>
+      </div>
+      <p class="who-hint duty-hint" id="dutyHint"></p>
       <p class="who-hint">이름 뒤에 직함을 붙이면 보고서에 그대로 나와요 (예: 홍길동 센터장).</p>
       <div class="who">
         <div class="lbl-row"><span class="lbl">PC 담당자</span><button type="button" class="pick-link" data-pick="people" data-target="pc"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h8M5 8h8M5 12h8"/><circle cx="2.3" cy="4" r=".8" fill="currentColor"/><circle cx="2.3" cy="8" r=".8" fill="currentColor"/><circle cx="2.3" cy="12" r=".8" fill="currentColor"/></svg>목록에서 선택</button></div>
@@ -464,6 +476,7 @@ input::placeholder, textarea::placeholder{color:var(--muted); opacity:.75}
         <ol>
           <li>공장 버튼(성남·대구·원주)을 누릅니다. 목록에 없는 곳은 '기타'를 누르고 이름을 직접 쓰세요.</li>
           <li>관리자·당직자·PC 담당자를 넣습니다. 이름 뒤에 직함을 붙이면 보고서에 그대로 나와요 (예: 홍길동 센터장).</li>
+          <li>당직자는 <b>토요일·일요일 칸이 따로</b> 있어요. 둘 다 넣어 두면 보고서에는 점검일 요일에 맞는 당직자가 자동으로 들어가요. 같은 사람이면 토요일 칸만 쓰세요.</li>
           <li>'목록에서 선택'에 자주 쓰는 사람을 저장해 두면 다음부터 누르기만 하면 돼요.</li>
           <li>보고서를 한 번 만들고 나면, 다음부터는 공장 버튼만 눌러도 세 사람이 자동으로 채워져요.</li>
         </ol>
@@ -695,7 +708,7 @@ const CHECK_EQUIP = [
   ['기계가 갑자기 가동될 우려가 있으면 작업지휘자 배치 등', '제92조③'],
   ['내부의 압축 기체·액체는 미리 방출', '제92조④']
 ];
-const ROLES = [['insp', '관리자'], ['duty', '당직자'], ['pc', 'PC 담당자']];
+const ROLES = [['insp', '관리자'], ['duty', '토요일 당직자'], ['duty2', '일요일 당직자'], ['pc', 'PC 담당자']];
 const MEASURES = [
   {k:'허가', ui:'작업허가', h:'작업\n허가'}, {k:'보호구', ui:'보호구', h:'보호구'}, {k:'LOTO', ui:'LOTOTO', h:'LOTOTO'},
   {k:'추락방지', ui:'추락방지', h:'추락\n방지'}, {k:'화기관리', ui:'화기관리', h:'화기\n관리'}, {k:'통제', ui:'통제(정리)', h:'통제\n(정리)'}
@@ -710,7 +723,7 @@ const PLAN = {k:'plan', ui:'사전 보고', full:'작업 사전 보고', file:'�
 const NO_PHASE = {k:'', ui:'선택 안 함', full:'', file:''};
 const DAYS = ['일','월','화','수','목','금','토'];
 const DAYS_FULL = DAYS.map(d => d + '요일');
-const APP_VERSION = '2026.11.13-24';   // 고칠 때마다 올립니다 (폰에 새 버전이 들어왔는지 확인용)
+const APP_VERSION = '2026.12.18-25';   // 고칠 때마다 올립니다 (폰에 새 버전이 들어왔는지 확인용)
 const MAX_WORKS = 10, MAX_PHOTOS = 4;
 const FACTORIES = ['성남', '대구', '원주'];   // 공장 버튼 (공장이 늘면 여기에 추가)
 // 공장 버튼으로 고른 곳은 'OO공장', 기타로 직접 쓴 곳은 쓴 이름 그대로
@@ -841,7 +854,7 @@ function newWork(over){
 function exampleState(){
   return {
     example: false, draftId: newDraftId(), factory: '', date: defaultDate(), phase: 'before',
-    inspName: '', inspPhone: '', dutyName: '', dutyPhone: '', pcName: '', pcPhone: '',
+    inspName: '', inspPhone: '', dutyName: '', dutyPhone: '', duty2Name: '', duty2Phone: '', pcName: '', pcPhone: '',
     works: [newWork()]
   };
 }
@@ -916,7 +929,21 @@ const el = {
   toast: $('#toast'), sheet: $('#sheet'), preview: $('#preview'), sheetMeta: $('#sheetMeta'), sheetBody: $('#sheetBody'),
   btnSave: $('#btnSave'), btnDl: $('#btnDl'), saveHint: $('#saveHint'), btnMake: $('#btnMake'), btnZoom: $('#btnZoom')
 };
-const BASIC = ['factory', 'date', 'inspName', 'inspPhone', 'dutyName', 'dutyPhone', 'pcName', 'pcPhone'];
+const BASIC = ['factory', 'date', 'inspName', 'inspPhone', 'dutyName', 'dutyPhone', 'duty2Name', 'duty2Phone', 'pcName', 'pcPhone'];
+// 당직자: 토요일·일요일이 다를 때가 많아 따로 받고, 보고서에는 점검일 요일에 맞는 사람을 넣어요
+// (그 요일 칸이 비어 있으면 다른 날 칸을 씀 → 같은 사람이면 토요일 칸만 써도 됨)
+function dutyOf(st){
+  const sat = {n: String(st.dutyName || '').trim(), p: st.dutyPhone || ''};
+  const sun = {n: String(st.duty2Name || '').trim(), p: st.duty2Phone || ''};
+  const r = dowOf(st.date) === 0 ? (sun.n ? sun : sat) : (sat.n ? sat : sun);
+  return r.n ? r : {n: '', p: ''};
+}
+function renderDutyHint(){
+  const h = document.getElementById('dutyHint'); if (!h) return;
+  const d = dutyOf(state), dw = dowOf(state.date);
+  h.hidden = !d.n;
+  if (d.n) h.textContent = `이 보고서(${dw >= 0 ? DAYS_FULL[dw] : '점검일'})에 들어갈 당직자: ${d.n}`;
+}
 
 function renderBasic(){
   BASIC.forEach(k => { $('#' + k).value = state[k] || ''; });
@@ -953,6 +980,7 @@ function applyFacDefaults(prev, next){
 function renderDate(){
   const dw = dowOf(state.date);
   el.dow.textContent = dw >= 0 ? DAYS_FULL[dw] : '요일';
+  renderDutyHint();
   el.dow.className = 'dow' + (dw === 6 ? ' sat' : dw === 0 ? ' sun' : '');
   el.quickDates.innerHTML = weekendDates().map(d => {
     const iso = fmtDate(d), dw2 = d.getDay();
@@ -1122,12 +1150,13 @@ BASIC.forEach(k => {
     state[k] = input.value; input.classList.remove('bad');
     if (k === 'factory' || k === 'date') updateTop();
     if (k === 'date') renderDate();
+    if (k.startsWith('duty')) renderDutyHint();
     save();
   });
   if (k.endsWith('Name')) input.addEventListener('change', () => {
     const hit = people[input.value.trim()]; if (!hit || !hit.phone) return;
     const phk = k.replace('Name', 'Phone');
-    state[phk] = hit.phone; $('#' + phk).value = hit.phone; save();
+    state[phk] = hit.phone; $('#' + phk).value = hit.phone; renderDutyHint(); save();
   });
   if (k.endsWith('Phone')) input.addEventListener('change', () => { input.value = state[k] = fmtPhone(input.value); save(); });
 });
@@ -1348,7 +1377,7 @@ el.btnAdd.addEventListener('click', () => {
 /* ---------- reset / example ---------- */
 const blankState = () => ({
   example: false, draftId: newDraftId(), factory: '', date: defaultDate(), phase: 'before',
-  inspName: '', inspPhone: '', dutyName: '', dutyPhone: '', pcName: '', pcPhone: '', works: [newWork()]
+  inspName: '', inspPhone: '', dutyName: '', dutyPhone: '', duty2Name: '', duty2Phone: '', pcName: '', pcPhone: '', works: [newWork()]
 });
 function closeReset(){
   el.resetPanel.hidden = true; el.btnReset.setAttribute('aria-expanded', 'false');
@@ -1372,7 +1401,9 @@ function startFromDoc(d, src){
   const fd = src === 'team' ? (facDefaults[d.factory] || {}) : d;
   const nu = Object.assign(blankState(), {
     factory: d.factory || '', date: (same || isPlan) ? (d.date || defaultDate()) : defaultDate(), phase,
-    inspName: fd.inspName || '', inspPhone: fd.inspPhone || '', dutyName: fd.dutyName || '', dutyPhone: fd.dutyPhone || '',
+    inspName: fd.inspName || '', inspPhone: fd.inspPhone || '',
+    dutyName: (src === 'team' ? fd.dutyName : (d.dutySatName ?? d.dutyName)) || '', dutyPhone: (src === 'team' ? fd.dutyPhone : (d.dutySatPhone ?? d.dutyPhone)) || '',
+    duty2Name: (src === 'team' ? fd.duty2Name : d.dutySunName) || '', duty2Phone: (src === 'team' ? fd.duty2Phone : d.dutySunPhone) || '',
     pcName: (src === 'team' && fd.pcName) || d.pcName || '', pcPhone: (src === 'team' && fd.pcName) ? (fd.pcPhone || '') : (d.pcPhone || ''),
     works: (d.works || []).map(w => newWork({
       title: w.title || '', company: w.company || '', people: w.people || '', phone: w.phone || '', desc: w.desc || '',
@@ -1508,6 +1539,7 @@ function applyPick(name){
     state[target + 'Name'] = name; state[target + 'Phone'] = e.phone || '';
     $('#' + target + 'Name').value = name; $('#' + target + 'Phone').value = e.phone || '';
     $('#' + target + 'Name').classList.remove('bad');
+    renderDutyHint();
   } else {
     const w = findWork(target);
     if (w){ w.company = name; if (e.phone) w.phone = e.phone; if (e.people && !w.people) w.people = e.people; w.open = true; rerenderCard(w); }
@@ -1645,7 +1677,10 @@ function cover(g, img, x, y, w, h){
 function makeDoc(st){
   return {
     draftId: st.draftId, factory: st.factory, date: st.date, phase: st.phase,
-    inspName: st.inspName, inspPhone: st.inspPhone, dutyName: st.dutyName || '', dutyPhone: st.dutyPhone || '', pcName: st.pcName, pcPhone: st.pcPhone,
+    inspName: st.inspName, inspPhone: st.inspPhone, pcName: st.pcName, pcPhone: st.pcPhone,
+    // 보고서에 들어가는 당직자(점검일 요일에 맞는 사람) + 불러오기용 토·일 원래 값
+    dutyName: dutyOf(st).n, dutyPhone: dutyOf(st).p,
+    dutySatName: st.dutyName || '', dutySatPhone: st.dutyPhone || '', dutySunName: st.duty2Name || '', dutySunPhone: st.duty2Phone || '',
     works: st.works.filter(w => !isEmptyWork(w)).map(w => ({
       title: w.title, company: w.company, people: w.people, phone: w.phone, desc: w.desc,
       types: [...w.types], measures: [...w.measures], note: w.note,
@@ -2326,7 +2361,8 @@ function loadDoc(rec){
   const d = rec.doc;
   state = Object.assign(exampleState(), {
     example: false, draftId: d.draftId || rec.draftId || newDraftId(), factory: d.factory || '', date: d.date || defaultDate(), phase: d.phase || 'before',
-    inspName: d.inspName || '', inspPhone: d.inspPhone || '', dutyName: d.dutyName || '', dutyPhone: d.dutyPhone || '', pcName: d.pcName || '', pcPhone: d.pcPhone || '',
+    inspName: d.inspName || '', inspPhone: d.inspPhone || '', pcName: d.pcName || '', pcPhone: d.pcPhone || '',
+    dutyName: (d.dutySatName ?? d.dutyName) || '', dutyPhone: (d.dutySatPhone ?? d.dutyPhone) || '', duty2Name: d.dutySunName || '', duty2Phone: d.dutySunPhone || '',
     works: d.works.map(w => newWork({
       title: w.title || '', company: w.company || '', people: w.people || '', phone: w.phone || '', desc: w.desc || '',
       types: [...(w.types || [])], measures: [...(w.measures || [])], note: w.note || '',
